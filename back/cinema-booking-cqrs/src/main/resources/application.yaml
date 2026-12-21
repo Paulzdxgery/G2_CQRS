@@ -1,0 +1,57 @@
+spring:
+  config:
+    import: optional:file:../../.env[.properties]
+  application:
+    name: cinema-booking-cqrs
+  main:
+    banner-mode: "off"
+    log-startup-info: false
+  datasource:
+    url: jdbc:postgresql://localhost:5432/cinema
+    username: cinema
+    password: ${POSTGRES_PASSWORD}
+    hikari:
+      schema: cinema
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    default-schema: cinema
+    create-schemas: true
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      connect-timeout: 2s
+      timeout: 2s
+  kafka:
+    bootstrap-servers: localhost:9092
+    properties:
+      reconnect.backoff.max.ms: 10000
+    producer:
+      properties:
+        max.block.ms: 2000
+        delivery.timeout.ms: 2000
+        request.timeout.ms: 1500
+        linger.ms: 0
+    consumer:
+      auto-offset-reset: earliest
+      max-poll-records: 10
+
+server:
+  port: 18080
+
+cinema:
+  time-zone: America/Guayaquil
+  synchronization:
+    mode: IMMEDIATE
+    eventual:
+      topic: cinema.ticketing.domain-events
+      consumer-group: cinema-read-model-projection
+      artificial-delay: 0ms
+    box-office-report:
+      cron: "*/30 * * * * *"
+    movie-rating-ranking:
+      cron: "${CINEMA_MOVIE_RATING_RANKING_CRON:0 */5 * * * *}"
+    rebuild-on-startup: true
