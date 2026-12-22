@@ -74,10 +74,10 @@ El mini ADR de `docs/adr/001-movie-rating-read-models.md` pasó a estado **Acept
 
 | Requisito | Estado |
 | --- | --- |
-| 1. POST con respuesta 201 y fila nueva en PostgreSQL | Sin captura |
-| 2. Intento inválido rechazado con 409 o 422 | Sin captura |
-| 3. CMD, SYNC IMMEDIATE y respuesta HTTP en el mismo hilo | Sin captura |
-| 4. Publicación en Kafka, respuesta HTTP, consumo con lag y mensaje en el topic | Sin captura |
+| 1. POST con respuesta 201 y fila nueva en PostgreSQL | Capturado |
+| 2. Intento inválido rechazado con 409 o 422 | Capturado |
+| 3. CMD, SYNC IMMEDIATE y respuesta HTTP en el mismo hilo | Capturado |
+| 4. Publicación en Kafka, respuesta HTTP, consumo con lag y mensaje en el topic | Capturado |
 | 5. Promedio en la web antes y después del retraso | Capturado |
 | 6. Ranking alterado, log del job y ranking corregido en Redis | Capturado |
 | 7. Claves borradas, petición de rebuild y claves restauradas | Capturado |
